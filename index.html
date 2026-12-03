@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ផែនការប្រារព្ធកម្មវិធីខួបកំណើតកុមារ ប្រចាំឆ្នាំ ២០២៦</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff4d8d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BBB 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Moul&family=Noto+Sans+Khmer:wght@400;600;800&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{
+  --pink:#ff4d8d; --yellow:#ffc93c; --teal:#19b5a5; --purple:#7b5cff; --orange:#ff8a3d; --blue:#3ea6ff;
+  --ink:#2b2140; --muted:#6f6585; --card:#ffffff; --bg1:#fff4e0; --bg2:#ffe3f0; --line:#eadff5;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans Khmer','Baloo 2',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,201,60,.35) 0 6px,transparent 7px) 0 0/90px 90px,
+    radial-gradient(circle at 62% 70%,rgba(255,77,141,.25) 0 5px,transparent 6px) 0 0/110px 110px,
+    radial-gradient(circle at 80% 30%,rgba(25,181,165,.25) 0 5px,transparent 6px) 0 0/130px 130px,
+    linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed; min-height:100vh; padding-bottom:110px; line-height:1.6;
+}
+/* ---------- bunting ---------- */
+.bunting{position:absolute;top:0;left:0;width:100%;height:64px;pointer-events:none;z-index:3}
+.bunting svg{width:100%;height:100%;display:block}
+/* ---------- balloons ---------- */
+.balloons{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.balloon{position:absolute;bottom:-160px;width:46px;height:58px;border-radius:50% 50% 48% 48%;opacity:.55;
+  animation:rise linear infinite}
+.balloon:before{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  border:5px solid transparent;border-bottom-color:inherit;border-top:0}
+.balloon:after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:70px;background:rgba(43,33,64,.25)}
+@keyframes rise{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-60vh) translateX(18px)}100%{transform:translateY(-130vh) translateX(-10px)}}
+/* ---------- layout ---------- */
+.wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:84px 8px 18px;position:relative}
+.cake{width:128px;height:128px;margin:0 auto 4px;display:block;filter:drop-shadow(0 8px 10px rgba(123,92,255,.25));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+h1{font-family:'Moul','Noto Sans Khmer',serif;font-weight:400;font-size:clamp(17px,4.4vw,28px);line-height:1.7;
+  background:linear-gradient(90deg,var(--pink),var(--orange),var(--purple),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-weight:600;color:var(--muted);margin-top:2px}
+.sub b{font-family:'Baloo 2',sans-serif;color:var(--purple);letter-spacing:.02em}
+.tag{display:inline-block;margin-top:10px;background:var(--yellow);color:#5a3b00;font-weight:800;font-size:13px;
+  padding:3px 14px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:20px 18px 22px;margin:18px 0;border:2px solid var(--line);
+  box-shadow:0 10px 24px -14px rgba(123,92,255,.45);position:relative}
+.card h2{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin-bottom:2px}
+.card h2 .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 16px 'Baloo 2';
+  box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.card .en{font-family:'Baloo 2',sans-serif;font-size:13px;color:var(--muted);font-weight:600;margin:0 0 12px 44px}
+.card:nth-of-type(1) .n{background:var(--pink)} .card:nth-of-type(2) .n{background:var(--teal)}
+.card:nth-of-type(3) .n{background:var(--orange)} .card:nth-of-type(4) .n{background:var(--purple)}
+.card:nth-of-type(5) .n{background:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:600;font-size:15px}
+label.f small{display:block;font-family:'Baloo 2',sans-serif;color:var(--muted);font-size:12px;font-weight:600;margin-top:-3px}
+label.f .req{color:var(--pink)}
+.girl label.f:before{content:"♀ ";color:var(--pink)}
+input[type=text],input[type=number],select{
+  width:100%;margin-top:5px;padding:11px 13px;font:600 17px 'Baloo 2','Noto Sans Khmer',sans-serif;color:var(--ink);
+  border:2px solid var(--line);border-radius:12px;background:#fdfbff;outline:none;transition:.15s;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--purple) 50%),linear-gradient(135deg,var(--purple) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px;font-family:'Noto Sans Khmer',sans-serif}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(123,92,255,.15)}
+input[type=number]::-webkit-inner-spin-button{opacity:.5}
+.bad input,.bad select{border-color:#e5484d;background:#fff6f6}
+.msg{font-size:13px;margin-top:3px;min-height:0}
+.msg.err{color:#d12a30;font-weight:600}.msg.warn{color:#a8620a;font-weight:600}.msg.ok{color:#10806f;font-weight:600}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{flex:1 1 150px;border-radius:14px;padding:10px 14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.chip span{font-size:13px;font-weight:600;opacity:.95}.chip b{font:800 26px 'Baloo 2'}
+.chip.a{background:linear-gradient(135deg,var(--teal),#35d3c2)}.chip.b{background:linear-gradient(135deg,var(--pink),var(--orange))}
+/* ---------- upload ---------- */
+.drop{border:3px dashed var(--purple);border-radius:16px;background:linear-gradient(180deg,#f7f3ff,#fff);text-align:center;padding:22px 14px;transition:.15s}
+.drop.over{background:#efe8ff;transform:scale(1.01);border-color:var(--pink)}
+.drop .big{font-size:38px;line-height:1}
+.drop p{margin:4px 0 12px;color:var(--muted);font-weight:600}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font:800 15px 'Noto Sans Khmer','Baloo 2';padding:10px 18px;border-radius:999px;color:#fff;
+  box-shadow:0 4px 0 rgba(0,0,0,.18);transition:.1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.p{background:var(--purple)}.btn.t{background:var(--teal)}.btn.g{background:#a79bbd;box-shadow:0 3px 0 rgba(0,0,0,.15);padding:5px 12px;font-size:13px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px;font-weight:600}
+.files{list-style:none;margin-top:12px;max-height:260px;overflow:auto}
+.files li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:#faf7ff;margin-bottom:6px;font-size:14px;font-weight:600}
+.files .ic{font-size:20px}.files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .sz{color:var(--muted);font-size:12px;font-family:'Baloo 2'}
+.files .x{border:0;background:none;color:#d12a30;font-size:20px;cursor:pointer;line-height:1}
+.filesum{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;font-size:14px}
+/* ---------- submit bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-top:2px solid var(--line);padding:10px 16px}
+.bar .in{max-width:820px;margin:auto;display:flex;align-items:center;gap:14px}
+.bar .tot{flex:1;font-weight:700;font-size:14px;line-height:1.2}.bar .tot b{display:block;font:800 24px 'Baloo 2';color:var(--pink)}
+.submit{flex:none;font:800 18px 'Noto Sans Khmer','Baloo 2';border:0;cursor:pointer;color:#fff;padding:13px 28px;border-radius:999px;
+  background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 5px 0 #c4306b,0 12px 20px -8px rgba(255,77,141,.6);transition:.1s}
+.submit:active{transform:translateY(4px);box-shadow:0 1px 0 #c4306b}
+.submit[disabled]{filter:grayscale(.6);opacity:.7;cursor:wait}
+.prog{height:8px;border-radius:99px;background:#efe8ff;overflow:hidden;margin-top:6px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--purple));transition:width .2s}
+/* ---------- banners / modal ---------- */
+.banner{border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:600;font-size:14.5px}
+.banner.warn{background:#fff1d6;border:2px solid var(--yellow);color:#5a3b00}
+.banner.err{background:#ffe4e4;border:2px solid #e5484d;color:#8a1a1d}
+.banner code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:6px;font-size:13px}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(43,33,64,.55);display:none;place-items:center;padding:20px}
+.overlay.show{display:grid}
+.modal{background:#fff;border-radius:26px;padding:30px 24px;max-width:420px;width:100%;text-align:center;position:relative;z-index:2;
+  animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.modal .em{font-size:64px;line-height:1.1}
+.modal h3{font-family:'Moul';font-weight:400;font-size:22px;color:var(--purple);margin:8px 0 4px}
+.modal p{color:var(--muted);font-weight:600;margin-bottom:16px}
+#confetti{position:fixed;inset:0;z-index:60;pointer-events:none;width:100%;height:100%}
+footer{text-align:center;color:var(--muted);font-weight:600;font-size:12.5px;padding:18px 0 0}
+
+/* ---------- staff panel ---------- */
+.gear{position:fixed;top:72px;right:12px;z-index:30;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;
+  font-size:20px;cursor:pointer;box-shadow:0 4px 10px rgba(123,92,255,.25);transition:.2s}
+.gear:hover{transform:rotate(60deg)}
+#admin{position:fixed;inset:0;z-index:70;background:rgba(43,33,64,.6);display:none;padding:14px;overflow:auto}
+#admin.show{display:block}
+.panel{background:#fff;border-radius:22px;max-width:1000px;margin:0 auto;padding:18px 16px 20px;min-height:300px;position:relative}
+.panel h3{font-family:'Moul';font-weight:400;font-size:18px;color:var(--purple);margin-bottom:10px;padding-right:44px}
+.panel .close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f1ebff;font-size:20px;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:700 14px 'Noto Sans Khmer';cursor:pointer;color:var(--muted)}
+.tab.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn.o{background:var(--orange)}.btn.b{background:var(--blue)}.btn.k{background:var(--pink)}
+.btn.sm{padding:6px 12px;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tw{overflow:auto;max-height:62vh;border:2px solid var(--line);border-radius:12px}
+table.dt{border-collapse:collapse;width:100%;font-size:13px;min-width:860px}
+.dt th,.dt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.dt th{position:sticky;top:0;background:#fde9d6;font-weight:800;z-index:1}
+.dt td:nth-child(2){text-align:left;position:sticky;left:0;background:#fff}
+.dt tr.pend td{color:#a39ab8;background:#faf8fd}.dt tr.pend td:nth-child(2){background:#faf8fd}
+.dt tr.sum td{background:#fff4e8;font-weight:800;position:sticky;bottom:0}
+.dt td.t{font-weight:800;color:var(--pink)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:700;font-size:14px}
+.stats span{background:#f7f3ff;border-radius:999px;padding:4px 14px}
+.fgrp{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.fgrp b{display:block;margin-bottom:4px}
+.frow{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13.5px;font-weight:600}
+.frow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}
+.set input[type=text],.set textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font:600 15px 'Noto Sans Khmer','Baloo 2'}
+.set textarea{min-height:180px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:800;padding:12px;border-radius:14px;background:#f7f3ff;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--teal)}
+.lg{max-width:360px;margin:20px auto}
+.lg input{width:100%;padding:11px 13px;margin:6px 0 10px;border:2px solid var(--line);border-radius:12px;font:600 16px 'Baloo 2'}
+.note{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.balloon,.cake,.flame{animation:none}}
+</style>
+</head>
+<body>
+<div class="balloons" id="balloons" aria-hidden="true"></div>
+<div class="bunting" aria-hidden="true"><svg id="bunting" preserveAspectRatio="none" viewBox="0 0 1000 64"></svg></div>
+
+<div class="wrap">
+  <div class="hero">
+    <svg class="cake" viewBox="0 0 128 128" aria-hidden="true">
+      <ellipse cx="64" cy="116" rx="52" ry="8" fill="#e6d9f7"/>
+      <rect x="18" y="74" width="92" height="40" rx="10" fill="#ff8ab4"/>
+      <rect x="18" y="74" width="92" height="12" rx="6" fill="#fff"/>
+      <path d="M18 86 q8 14 16 0 q8 14 16 0 q8 14 16 0 q8 14 16 0 q8 14 14 0 v-4 h-78z" fill="#fff"/>
+      <rect x="30" y="52" width="68" height="26" rx="9" fill="#ffd36b"/>
+      <path d="M30 66 q8 12 17 0 q9 12 17 0 q9 12 17 0 q8 12 17 0 v-6 h-68z" fill="#fff"/>
+      <circle cx="40" cy="98" r="4" fill="#ffc93c"/><circle cx="64" cy="100" r="4" fill="#19b5a5"/><circle cx="88" cy="98" r="4" fill="#7b5cff"/>
+      <rect x="40" y="34" width="6" height="20" rx="2" fill="#3ea6ff"/><rect x="61" y="30" width="6" height="24" rx="2" fill="#ff4d8d"/><rect x="82" y="34" width="6" height="20" rx="2" fill="#19b5a5"/>
+      <path class="flame" d="M43 32 q-6-8 0-16 q6 8 0 16z" fill="#ffb300"/>
+      <path class="flame" d="M64 28 q-6-8 0-16 q6 8 0 16z" fill="#ffb300"/>
+      <path class="flame" d="M85 32 q-6-8 0-16 q6 8 0 16z" fill="#ffb300"/>
+    </svg>
+    <h1>ផែនការប្រារព្ធកម្មវិធីខួបកំណើតកុមារ ប្រចាំឆ្នាំ ២០២៦</h1>
+    <p class="sub">ទម្រង់ប្រមូលទិន្នន័យ · <b>Data Collection</b></p>
+    <span class="tag">🎈 Birthday Celebration Plan 2026</span>
+  </div>
+
+  <div style="text-align:center;margin:6px 0">
+    <button class="btn p" id="installBtn" style="display:none">📲 ដំឡើងជាកម្មវិធី · Install app</button>
+    <div class="banner warn" id="iosHint" style="display:none;font-size:13.5px">📲 iPhone/iPad: ចុច <b>Share ⬆️</b> រួចជ្រើស <b>Add to Home Screen</b> · Tap Share, then “Add to Home Screen”.</div>
+    <div class="banner err" id="offBanner" style="display:none;font-size:13.5px">📡 គ្មានអ៊ីនធឺណិត — ត្រូវភ្ជាប់អ៊ីនធឺណិតដើម្បីបញ្ជូន · Offline: connect to the internet to submit.</div>
+  </div>
+  <div id="cfgBanner" class="banner warn" style="display:none"></div>
+  <div id="closedBanner" class="banner err" style="display:none"></div>
+
+  <form id="f" novalidate autocomplete="off">
+    <!-- 1 -->
+    <section class="card">
+      <h2><span class="n">1</span>ទីកន្លែង និងថ្នាក់រៀន</h2>
+      <div class="en">Location &amp; classes</div>
+      <div class="grid">
+        <div class="full" data-f="school">
+          <label class="f" for="school">ទីកន្លែង (សាលារៀន) <span class="req">*</span><small>School</small></label>
+          <select id="school" required><option value="">— ជ្រើសរើសសាលា / choose school —</option></select>
+          <div class="msg"></div>
+        </div>
+        <div data-f="classes"><label class="f" for="classes">ចំនួនថ្នាក់រៀន <span class="req">*</span><small>Number of classes</small></label>
+          <input id="classes" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card">
+      <h2><span class="n">2</span>សិស្ស · កុមារ RC · គ្រូបង្រៀន</h2>
+      <div class="en">Students · RC children · Teachers</div>
+      <div class="grid">
+        <div data-f="students"><label class="f" for="students">សិស្សសរុប <span class="req">*</span><small>Total students</small></label>
+          <input id="students" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="students_girls" class="girl"><label class="f" for="students_girls">ស្រី <span class="req">*</span><small>Girls</small></label>
+          <input id="students_girls" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="rc"><label class="f" for="rc">កុមារ RC <span class="req">*</span><small>RC children</small></label>
+          <input id="rc" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="rc_girls" class="girl"><label class="f" for="rc_girls">ស្រី <span class="req">*</span><small>Girls</small></label>
+          <input id="rc_girls" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="teachers"><label class="f" for="teachers">គ្រូបង្រៀន <span class="req">*</span><small>Teachers</small></label>
+          <input id="teachers" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="teachers_girls" class="girl"><label class="f" for="teachers_girls">ស្រី <span class="req">*</span><small>Women teachers</small></label>
+          <input id="teachers_girls" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card">
+      <h2><span class="n">3</span>អ្នកចូលរួមផ្សេងទៀត</h2>
+      <div class="en">Other participants</div>
+      <div class="grid">
+        <div data-f="smc" class="full"><label class="f" for="smc">គណៈកម្មការគ្រប់គ្រងសាលា <span class="req">*</span><small>School management committee</small></label>
+          <input id="smc" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="authority"><label class="f" for="authority">អាជ្ញាធរ <span class="req">*</span><small>Local authorities</small></label>
+          <input id="authority" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+        <div data-f="parents"><label class="f" for="parents">អាណាព្យាបាលសិស្ស <span class="req">*</span><small>Parents / guardians</small></label>
+          <input id="parents" type="number" inputmode="numeric" min="0" step="1"><div class="msg"></div></div>
+      </div>
+      <div class="chips">
+        <div class="chip a"><span>អ្នកចូលរួមផ្សេងទៀត<br>Other participants</span><b id="oth">0</b></div>
+        <div class="chip b"><span>សរុបអ្នកចូលរួម<br>Grand total</span><b id="tot">0</b></div>
+      </div>
+      <p class="hint">សរុប = សិស្សសរុប + គ្រូបង្រៀន + អ្នកចូលរួមផ្សេងទៀត · Total = students + teachers + others (RC children are already counted in students)</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="card">
+      <h2><span class="n">4</span>ភ្ជាប់ឯកសារបញ្ជីឈ្មោះសិស្ស</h2>
+      <div class="en">Attach the student list (optional)</div>
+      <div class="drop" id="drop">
+        <div class="big">🎁</div>
+        <p>អូសឯកសារ ឬថតឯកសារមកទីនេះ<br><span style="font-family:'Baloo 2'">Drag files or a whole folder here</span></p>
+        <div class="btns">
+          <button type="button" class="btn p" id="pickFiles">📄 ជ្រើសឯកសារ · Files</button>
+          <button type="button" class="btn t" id="pickFolder">📁 ជ្រើសថតឯកសារ · Folder</button>
+        </div>
+        <input id="inFiles" type="file" multiple hidden accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic">
+        <input id="inFolder" type="file" webkitdirectory directory multiple hidden>
+        <p class="hint" style="margin-bottom:0">Excel · PDF · Word · រូបភាព / images · ≤ 25 MB ក្នុងមួយឯកសារ · ≤ 100 files</p>
+      </div>
+      <ul class="files" id="fileList"></ul>
+      <div class="filesum" id="fileSum" style="display:none"><span id="fileCount"></span><button type="button" class="btn g" id="clearFiles">លុបទាំងអស់ · Clear</button></div>
+      <div class="msg" id="fileMsg"></div>
+    </section>
+  </form>
+  <footer>🎉 World Vision Cambodia · MBR2 ADP</footer>
+</div>
+
+<div class="bar"><div class="in">
+  <div class="tot">សរុបអ្នកចូលរួម · Total<b id="barTot">0</b></div>
+  <button class="submit" id="submitBtn" type="button">🎉 បញ្ជូន · Submit</button>
+</div>
+<div class="in"><div class="prog" id="prog" style="flex:1"><i id="progBar"></i></div></div></div>
+
+<div class="overlay" id="done"><div class="modal">
+  <div class="em">🎂</div><h3>អរគុណច្រើន!</h3>
+  <p id="doneTxt">ទិន្នន័យរបស់អ្នកត្រូវបានបញ្ជូនរួចរាល់<br>Thank you — your data has been submitted.</p>
+  <button class="btn p" id="again">🎈 បំពេញសាលាផ្សេងទៀត · Another school</button>
+</div></div>
+
+<button class="gear" id="gear" title="ការកំណត់ · Staff settings" aria-label="Settings">⚙️</button>
+<div id="admin"><div class="panel">
+  <button class="close" id="admClose" aria-label="close">×</button>
+  <div id="admLogin" class="lg" style="display:none">
+    <h3>🔐 សម្រាប់បុគ្គលិក<br><span style="font-family:'Baloo 2';font-size:14px;color:var(--muted)">Staff sign-in</span></h3>
+    <label style="font-weight:700">Email</label><input id="lgEmail" type="text" autocomplete="username" inputmode="email">
+    <label style="font-weight:700">Password</label><input id="lgPass" type="password" autocomplete="current-password">
+    <button class="btn p" id="lgBtn" style="width:100%">ចូល · Sign in</button>
+    <div class="msg err" id="lgMsg" style="margin-top:8px"></div>
+  </div>
+  <div id="admMain" style="display:none">
+    <h3>⚙️ ផ្ទាំងគ្រប់គ្រង · Staff panel</h3>
+    <div class="tabs">
+      <button class="tab on" data-t="data">📊 ទិន្នន័យ · Data</button>
+      <button class="tab" data-t="files">📁 ឯកសារ · Files</button>
+      <button class="tab" data-t="set">🛠️ ការកំណត់ · Settings</button>
+      <button class="tab" id="lgOut" style="margin-left:auto">🚪 ចាកចេញ · Sign out</button>
+    </div>
+    <div id="tab-data"></div><div id="tab-files" style="display:none"></div><div id="tab-set" style="display:none"></div>
+  </div>
+</div></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =====================================================================
+   1) CONFIG  –  paste your own Supabase values (Project Settings > API)
+   ===================================================================== */
+const SUPABASE_URL      = 'https://odfcbaeytutvyiutfllq.supabase.co';        // e.g. https://abcd1234.supabase.co
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kZmNiYWV5dHV0dnlpdXRmbGxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjUyOTQsImV4cCI6MjExMTg0MTI5NH0.XdeshG5-mmJARpSfmnIVUNxs7pjhnQ5ic7kxNU9ozlE';   // the "anon / public" key (safe to put here)
+const DEFAULT_SCHOOLS_NOTE=1;
+const BUCKET = 'student-lists', TABLE = 'bbb_submissions', STATUS_VIEW = 'bbb_status';
+const MAX_FILE = 25*1024*1024, MAX_FILES = 100;
+
+let SCHOOLS = [
+  "សាលាបឋមសិក្សាព្រៃចង្ហា","សាលាបឋមសិក្សាពង្រ","សាលាបឋមសិក្សាបន្ទាយនាង","សាលាបឋមសិក្សាអូរអណ្តូង",
+  "សាលាបឋមសិក្សាអូរធំ","សាលាបឋមសិក្សាដងរុន","សាលាបឋមសិក្សាបឹងវែង","សាលាបឋមសិក្សាតាអ៊ិន",
+  "សាលាបឋមសិក្សាគោកស្រុក","សាលាបឋមសិក្សាស្រះរាំង","សាលាបឋមសិក្សាបឹងឃ្លាំងកើត","សាលាបឋមសិក្សាគោកទន្លាប់",
+  "សាលាបឋមសិក្សាខ្លាខាំឆ្កែ","សាលាបឋមសិក្សាបឹងឃ្លាំង","សាលាបឋមសិក្សាព្រះស្រែ","សាលាបឋមសិក្សាតាឡំ",
+  "សាលាបឋមសិក្សាឃីឡិក","សាលាបឋមសិក្សាចុងគោក","សាលាបឋមសិក្សាក្រសាំង","អនុវិទ្យាល័យតាឡំ",
+  "អនុវិទ្យាល័យឃីឡិក","អនុវិទ្យាល័យស្រះរាំង"
+];
+const NUM = ['classes','students','students_girls','rc','rc_girls','teachers','teachers_girls','smc','authority','parents'];
+const $ = id => document.getElementById(id);
+const sb = (window.supabase && !SUPABASE_URL.startsWith('YOUR_'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+/* ---------- decoration ---------- */
+(function deco(){
+  const cols=['#ff4d8d','#ffc93c','#19b5a5','#7b5cff','#ff8a3d','#3ea6ff'];
+  let s='<path d="M0 6 Q250 40 500 8 T1000 6" fill="none" stroke="#8a7aa8" stroke-width="2"/>';
+  for(let i=0;i<22;i++){const x=22+i*45.5, y=8+Math.sin(i/22*Math.PI*4)*10+ (i%2?4:0);
+    s+=`<path d="M${x-15} ${y} L${x+15} ${y} L${x} ${y+38}z" fill="${cols[i%6]}" opacity=".95"/>`;}
+  $('bunting').innerHTML=s;
+  const b=$('balloons');
+  for(let i=0;i<12;i++){const d=document.createElement('div');d.className='balloon';
+    const c=cols[i%6];d.style.background=c;d.style.borderBottomColor=c;
+    d.style.left=(4+i*8.2)+'%';d.style.animationDuration=(16+Math.random()*14)+'s';
+    d.style.animationDelay=(-Math.random()*20)+'s';d.style.transform=`scale(${.7+Math.random()*.7})`;b.appendChild(d);}
+})();
+function confetti(ms=3500){
+  const cv=$('confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#ff4d8d','#ffc93c','#19b5a5','#7b5cff','#ff8a3d','#3ea6ff'];
+  const P=Array.from({length:170},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,w:6+Math.random()*7,h:9+Math.random()*9,
+    c:cols[Math.random()*6|0],vy:2+Math.random()*4,vx:-2+Math.random()*4,r:Math.random()*6,vr:-.2+Math.random()*.4}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(t-t0<ms)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height);})(t0);
+}
+
+/* ---------- school list + live "already submitted" status ---------- */
+let submitted = {};
+function fillSchools(){
+  const sel=$('school'), cur=sel.value;
+  sel.innerHTML='<option value="">— ជ្រើសរើសសាលា / choose school —</option>'+
+    SCHOOLS.map(s=>`<option value="${s}">${submitted[s]?'✅ ':''}${s}</option>`).join('');
+  sel.value=cur;
+}
+async function loadStatus(){
+  if(!sb) return;
+  const {data,error}=await sb.from(STATUS_VIEW).select('school,submitted_at');
+  if(!error&&data){submitted={};data.forEach(r=>submitted[r.school]=r.submitted_at);fillSchools();schoolNote();}
+}
+function schoolNote(){
+  const s=$('school').value, m=$('school').parentElement.querySelector('.msg');
+  if(s&&submitted[s]){m.className='msg warn';m.textContent='⚠️ សាលានេះបានបញ្ជូនរួចហើយ ការបញ្ជូនថ្មីនឹងជំនួសទិន្នន័យចាស់ · Already submitted — a new submission replaces the old one.';}
+  else if(m.classList.contains('warn')){m.className='msg';m.textContent='';}
+}
+const DEFAULT_SCHOOLS = SCHOOLS.slice();
+let SETTINGS = {form_open:true,title:null,closed_message:null,schools:null};
+function applySettings(){
+  if(SETTINGS.title){document.querySelector('h1').textContent=SETTINGS.title;document.title=SETTINGS.title;}
+  SCHOOLS = (Array.isArray(SETTINGS.schools)&&SETTINGS.schools.length)?SETTINGS.schools:DEFAULT_SCHOOLS.slice();
+  fillSchools();
+  const cb=$('closedBanner');
+  if(SETTINGS.form_open===false){cb.style.display='block';cb.textContent='🔒 '+(SETTINGS.closed_message||'ទម្រង់នេះបានបិទហើយ · This form is now closed.');}
+  else cb.style.display='none';
+  $('submitBtn').style.opacity=SETTINGS.form_open===false?.5:1;
+}
+async function loadSettings(){
+  if(!sb) return;
+  const {data}=await sb.from('bbb_settings').select('*').eq('id',1).maybeSingle();
+  if(data){SETTINGS=Object.assign(SETTINGS,data);applySettings();}
+}
+fillSchools(); $('school').addEventListener('change',schoolNote);
+if(sb){loadSettings().then(loadStatus);setInterval(loadStatus,30000);}
+else{const b=$('cfgBanner');b.style.display='block';
+  b.innerHTML='⚙️ មិនទាន់តភ្ជាប់ Supabase — បើក file នេះដោយកម្មវិធីសរសេរអក្សរ ហើយដាក់ <code>SUPABASE_URL</code> និង <code>SUPABASE_ANON_KEY</code> នៅផ្នែក CONFIG។<br>Supabase is not connected yet: set the two values in the CONFIG block at the top of the script.';}
+
+/* ---------- numbers, totals, validation ---------- */
+const val = id => { const v=$(id).value.trim(); return v===''?null:Number(v); };
+function setMsg(id,type,text){const box=$(id).closest('[data-f]'),m=box.querySelector('.msg');
+  box.classList.toggle('bad',type==='err');m.className='msg '+(type||'');m.textContent=text||'';}
+function validate(strict){
+  let ok=true,first=null;
+  const fail=(id,t)=>{setMsg(id,'err',t);ok=false;first=first||id;};
+  if(!$('school').value){ if(strict) fail('school','សូមជ្រើសរើសសាលា · Please choose a school'); }
+  NUM.forEach(id=>{
+    const v=val(id), raw=$(id).value.trim();
+    if(raw===''){ if(strict) fail(id,'សូមបំពេញ (បើគ្មាន វាយ 0) · Required (type 0 if none)'); else setMsg(id,'',''); return;}
+    if(!/^\d{1,6}$/.test(raw)){fail(id,'សូមវាយជាលេខគត់ · Whole number only');return;}
+    setMsg(id,'','');
+  });
+  [['students_girls','students'],['rc_girls','rc'],['teachers_girls','teachers']].forEach(([g,t])=>{
+    const a=val(g),b=val(t); if(a!==null&&b!==null&&a>b) fail(g,'ស្រីមិនអាចច្រើនជាងចំនួនសរុបបានទេ · Girls cannot exceed the total');});
+  const rc=val('rc'),st=val('students');
+  if(rc!==null&&st!==null&&rc>st&&!$('rc').closest('[data-f]').classList.contains('bad')) setMsg('rc','warn','⚠️ កុមារ RC ច្រើនជាងសិស្សសរុប — សូមពិនិត្យ · RC is larger than total students, please check');
+  if(strict&&first) $(first).scrollIntoView({behavior:'smooth',block:'center'});
+  return ok;
+}
+function recalc(){
+  const n=id=>val(id)||0, o=n('smc')+n('authority')+n('parents'), t=n('students')+n('teachers')+o;
+  $('oth').textContent=o;$('tot').textContent=t;$('barTot').textContent=t;
+}
+NUM.forEach(id=>$(id).addEventListener('input',()=>{recalc();validate(false);}));
+recalc();
+
+/* ---------- files & folders ---------- */
+let files=[];   // {file, path}
+const OK_EXT=/\.(xlsx|xls|csv|pdf|doc|docx|jpe?g|png|webp|heic)$/i;
+const icon=n=>/\.pdf$/i.test(n)?'📕':/\.(xlsx|xls|csv)$/i.test(n)?'📗':/\.docx?$/i.test(n)?'📘':'🖼️';
+const fmt=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+function addFiles(list){
+  let skipped=[];
+  list.forEach(({file,path})=>{
+    if(file.name.startsWith('.')||file.name.startsWith('~$')) return;
+    if(!OK_EXT.test(file.name)){skipped.push(file.name+' (type)');return;}
+    if(file.size>MAX_FILE){skipped.push(file.name+' (>25 MB)');return;}
+    if(files.some(x=>x.path===path&&x.file.size===file.size)) return;
+    if(files.length>=MAX_FILES){skipped.push(file.name+' (max '+MAX_FILES+')');return;}
+    files.push({file,path});
+  });
+  const m=$('fileMsg');
+  if(skipped.length){m.className='msg warn';m.textContent='មិនបានបន្ថែម · Skipped: '+skipped.slice(0,6).join(', ')+(skipped.length>6?' …':'');}
+  else{m.className='msg';m.textContent='';}
+  renderFiles();
+}
+function renderFiles(){
+  $('fileList').innerHTML=files.map((x,i)=>`<li><span class="ic">${icon(x.file.name)}</span><span class="nm" title="${x.path}">${x.path}</span><span class="sz">${fmt(x.file.size)}</span><button type="button" class="x" data-i="${i}" aria-label="remove">×</button></li>`).join('');
+  $('fileSum').style.display=files.length?'flex':'none';
+  $('fileCount').textContent=files.length+' ឯកសារ · files · '+fmt(files.reduce((a,x)=>a+x.file.size,0));
+}
+$('fileList').addEventListener('click',e=>{const b=e.target.closest('.x');if(b){files.splice(+b.dataset.i,1);renderFiles();}});
+$('clearFiles').onclick=()=>{files=[];renderFiles();};
+$('pickFiles').onclick=()=>$('inFiles').click();
+$('pickFolder').onclick=()=>$('inFolder').click();
+$('inFiles').onchange=e=>{addFiles([...e.target.files].map(f=>({file:f,path:f.name})));e.target.value='';};
+$('inFolder').onchange=e=>{addFiles([...e.target.files].map(f=>({file:f,path:f.webkitRelativePath||f.name})));e.target.value='';};
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',async e=>{
+  const items=[...e.dataTransfer.items||[]].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(!items.length){addFiles([...e.dataTransfer.files].map(f=>({file:f,path:f.name})));return;}
+  const out=[];
+  const readAll=r=>new Promise(res=>{const all=[];(function n(){r.readEntries(b=>b.length?(all.push(...b),n()):res(all),()=>res(all));})();});
+  async function walk(en,pre){
+    if(en.isFile){await new Promise(r=>en.file(f=>{out.push({file:f,path:pre+f.name});r();},r));}
+    else if(en.isDirectory){for(const c of await readAll(en.createReader()))await walk(c,pre+en.name+'/');}
+  }
+  for(const en of items)await walk(en,'');
+  addFiles(out);
+});
+
+/* ---------- submit ---------- */
+const safe = n => n.normalize('NFKD').replace(/[^A-Za-z0-9._-]+/g,'_').replace(/_+/g,'_').slice(-80);
+function progress(p){ $('prog').style.display='block'; $('progBar').style.width=(p*100)+'%'; }
+async function pool(tasks,limit,onDone){
+  let i=0,done=0;const run=async()=>{while(i<tasks.length){const k=i++;await tasks[k]();onDone(++done);}};
+  await Promise.all(Array.from({length:limit},run));
+}
+$('submitBtn').onclick=async()=>{
+  if(!sb){alert('Supabase មិនទាន់តភ្ជាប់ · Supabase is not configured (see the banner at the top).');window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(SETTINGS.form_open===false){alert(SETTINGS.closed_message||'ទម្រង់នេះបានបិទហើយ · This form is now closed.');window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(!validate(true)) return;
+  const btn=$('submitBtn');btn.disabled=true;btn.textContent='⏳ កំពុងបញ្ជូន…';
+  try{
+    const id=crypto.randomUUID(), uploaded=[];
+    const tasks=files.map((x,i)=>async()=>{
+      const key=`${id}/${String(i+1).padStart(3,'0')}_${safe(x.file.name)||'file'}`;
+      const {error}=await sb.storage.from(BUCKET).upload(key,x.file,{contentType:x.file.type||undefined,upsert:false});
+      if(error) throw new Error(x.file.name+': '+error.message);
+      uploaded.push({name:x.file.name,path:x.path,key,size:x.file.size,type:x.file.type});
+    });
+    progress(.02);
+    await pool(tasks,3,d=>progress(.05+.85*d/Math.max(1,tasks.length)));
+    const row={id,school:$('school').value,files:uploaded};
+    NUM.forEach(k=>row[k]=val(k));
+    const {error}=await sb.from(TABLE).insert(row);
+    if(error) throw new Error(error.message);
+    progress(1);
+    $('doneTxt').innerHTML=`ទិន្នន័យ <b>${row.school}</b> ត្រូវបានបញ្ជូនរួចរាល់${uploaded.length?` · ឯកសារ ${uploaded.length}`:''}<br>Thank you — your data has been submitted.`;
+    $('done').classList.add('show');confetti();loadStatus();
+  }catch(err){
+    console.error(err);
+    alert('បញ្ជូនមិនបានសម្រេច · Could not submit:\n'+err.message);
+  }finally{
+    btn.disabled=false;btn.textContent='🎉 បញ្ជូន · Submit';setTimeout(()=>$('prog').style.display='none',600);
+  }
+};
+$('again').onclick=()=>{
+  $('done').classList.remove('show');$('f').reset();files=[];renderFiles();recalc();
+  document.querySelectorAll('.msg').forEach(m=>{m.className='msg';m.textContent='';});
+  document.querySelectorAll('.bad').forEach(b=>b.classList.remove('bad'));
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+/* =====================================================================
+   STAFF PANEL  –  sign-in, data download, file download, settings
+   ===================================================================== */
+const COLS=[['classes','ចំនួនថ្នាក់រៀន'],['students','សិស្សសរុប'],['students_girls','ស្រី'],['rc','កុមារ RC'],['rc_girls','ស្រី'],
+  ['teachers','គ្រូបង្រៀន'],['teachers_girls','ស្រី'],['smc','គណៈកម្មការ​សាលា'],['authority','អាជ្ញាធរ'],['parents','អាណាព្យាបាល'],['total','សរុប']];
+let ALL=[], LATEST=[], PENDING=[];
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const loadLib=(src,glob)=>window[glob]?Promise.resolve():new Promise((res,rej)=>{const x=document.createElement('script');x.src=src;x.onload=res;x.onerror=()=>rej(new Error('Cannot load '+glob+' (internet needed)'));document.head.appendChild(x);});
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+const today=()=>new Date().toISOString().slice(0,10);
+
+$('gear').onclick=openAdmin;
+$('admClose').onclick=()=>$('admin').classList.remove('show');
+async function openAdmin(){
+  $('admin').classList.add('show');
+  if(!sb){$('admLogin').style.display='block';$('admMain').style.display='none';$('lgMsg').textContent='Supabase មិនទាន់តភ្ជាប់ · not configured';return;}
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session&&await isAdmin()) showMain(); else {$('admLogin').style.display='block';$('admMain').style.display='none';}
+}
+async function isAdmin(){const {data,error}=await sb.from('bbb_admins').select('email').limit(1);isAdmin.err=error?error.message:'';return !error&&data&&data.length>0;}
+$('lgBtn').onclick=async()=>{
+  const m=$('lgMsg');m.textContent='⏳ …';
+  const {error}=await sb.auth.signInWithPassword({email:$('lgEmail').value.trim(),password:$('lgPass').value});
+  if(error){m.textContent='❌ '+error.message;return;}
+  if(!(await isAdmin())){const em=$('lgEmail').value.trim();await sb.auth.signOut();
+    m.textContent=isAdmin.err?('❌ Database not ready: '+isAdmin.err+' — run supabase_setup.sql in the SQL Editor.')
+      :('❌ Password OK, but '+em+' is not listed as staff. In Supabase SQL Editor run:  insert into public.bbb_admins(email) values (\''+em+'\');');return;}
+  m.textContent='';$('lgPass').value='';showMain();
+};
+$('lgPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgBtn').click();});
+$('lgOut').onclick=async()=>{await sb.auth.signOut();$('admMain').style.display='none';$('admLogin').style.display='block';};
+function showMain(){$('admLogin').style.display='none';$('admMain').style.display='block';showTab('data');}
+document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+function showTab(t){
+  document.querySelectorAll('.tab[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ['data','files','set'].forEach(k=>$('tab-'+k).style.display=k===t?'block':'none');
+  if(t==='set') renderSettings(); else loadAdminData().then(()=>t==='data'?renderData():renderFiles());
+}
+async function loadAdminData(){
+  const {data,error}=await sb.from(TABLE).select('*').order('created_at',{ascending:false}).limit(5000);
+  if(error){alert('Cannot read data: '+error.message);return;}
+  ALL=data||[];
+  const seen={};ALL.forEach(r=>{if(!seen[r.school])seen[r.school]=r;});
+  const order=SCHOOLS.concat(Object.keys(seen).filter(s=>!SCHOOLS.includes(s)));
+  LATEST=order.map(s=>seen[s]).filter(Boolean);
+  PENDING=SCHOOLS.filter(s=>!seen[s]);
+}
+function sums(){const t={};COLS.forEach(([k])=>t[k]=LATEST.reduce((a,r)=>a+(r[k]||0),0));return t;}
+function renderData(){
+  const t=sums(), rows=SCHOOLS.concat(LATEST.map(r=>r.school).filter(s=>!SCHOOLS.includes(s)));
+  const by={};LATEST.forEach(r=>by[r.school]=r);
+  $('tab-data').innerHTML=`
+   <div class="stats"><span>✅ បានបញ្ជូន ${LATEST.length}/${rows.length}</span><span>⏳ នៅសល់ ${PENDING.length}</span><span>👥 សរុប ${t.total}</span></div>
+   <div class="tools">
+     <button class="btn o sm" id="dlX">⬇️ Excel (.xlsx)</button>
+     <button class="btn b sm" id="dlC">⬇️ CSV</button>
+     <button class="btn g" id="rfD">🔄 Refresh</button></div>
+   <div class="tw"><table class="dt"><thead><tr><th>ល.រ</th><th>ទីកន្លែង</th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>
+   ${rows.map((s,i)=>{const r=by[s];return r?`<tr><td>${i+1}</td><td>${esc(s)}</td>${COLS.map(([k])=>`<td${k==='total'?' class="t"':''}>${r[k]}</td>`).join('')}</tr>`
+     :`<tr class="pend"><td>${i+1}</td><td>${esc(s)}</td><td colspan="${COLS.length}">⏳ មិនទាន់បញ្ជូន</td></tr>`}).join('')}
+   <tr class="sum"><td></td><td>សរុបរួម</td>${COLS.map(([k])=>`<td>${t[k]}</td>`).join('')}</tr></tbody></table></div>
+   <p class="note">ប្រើទិន្នន័យចុងក្រោយបំផុតរបស់សាលានីមួយៗ · Latest submission per school. Excel also contains an "All submissions" sheet with every submission.</p>`;
+  $('dlX').onclick=exportXlsx;$('dlC').onclick=exportCsv;$('rfD').onclick=()=>loadAdminData().then(renderData);
+}
+function exportCsv(){
+  const head=['ល.រ','ទីកន្លែង'].concat(COLS.map(c=>c[1]));
+  const by={};LATEST.forEach(r=>by[r.school]=r);
+  const rows=SCHOOLS.concat(LATEST.map(r=>r.school).filter(s=>!SCHOOLS.includes(s))).map((s,i)=>[i+1,s].concat(COLS.map(([k])=>by[s]?by[s][k]:'')));
+  const t=sums();rows.push(['','សរុបរួម'].concat(COLS.map(([k])=>t[k])));
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  save(new Blob(['﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),`BBB_data_${today()}.csv`);
+}
+async function exportXlsx(){
+  const btn=$('dlX');btn.textContent='⏳ …';
+  try{
+    await loadLib('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','ExcelJS');
+    const wb=new ExcelJS.Workbook(), ws=wb.addWorksheet('ទិន្នន័យ',{views:[{state:'frozen',xSplit:2,ySplit:4}]});
+    const F='Khmer UI', thin={style:'thin',color:{argb:'FF999999'}}, box={top:thin,left:thin,bottom:thin,right:thin};
+    ws.mergeCells('A1:M1');ws.getCell('A1').value=(SETTINGS.title||document.querySelector('h1').textContent);
+    ws.getCell('A1').font={name:F,bold:true,size:14};ws.getCell('A1').alignment={horizontal:'center',vertical:'middle',wrapText:true};ws.getRow(1).height=30;
+    const H=(rng,txt)=>{if(rng.includes(':'))ws.mergeCells(rng);const c=ws.getCell(rng.split(':')[0]);c.value=txt;};
+    H('A2:A4','ល.រ');H('B2:B4','ទីកន្លែង');H('C2:C4','ចំនួនថ្នាក់រៀន');H('D2:M2','ចំនួនអ្នកចូលរួម');
+    H('D3:D4','សិស្សសរុប');H('E3:E4','ស្រី');H('F3:F4','កុមារ RC');H('G3:G4','ស្រី');H('H3:H4','គ្រូបង្រៀន');H('I3:I4','ស្រី');
+    H('J3:L3','អ្នកចូលរួមផ្សេងទៀត');H('J4','គណៈកម្មការគ្រប់គ្រងសាលា');H('K4','អាជ្ញាធរ');H('L4','អាណាព្យាបាលសិស្ស');H('M3:M4','សរុប');
+    for(let r=2;r<=4;r++)for(let c=1;c<=13;c++){const x=ws.getCell(r,c);x.font={name:F,bold:true};x.alignment={horizontal:'center',vertical:'middle',wrapText:true};
+      x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFDE9D6'}};x.border=box;}
+    const by={};LATEST.forEach(r=>by[r.school]=r);
+    const rows=SCHOOLS.concat(LATEST.map(r=>r.school).filter(s=>!SCHOOLS.includes(s)));
+    const keys=['classes','students','students_girls','rc','rc_girls','teachers','teachers_girls','smc','authority','parents'];
+    rows.forEach((s,i)=>{const R=5+i, r=by[s], row=ws.getRow(R);
+      row.getCell(1).value=i+1;row.getCell(2).value=s;
+      if(r){keys.forEach((k,j)=>row.getCell(3+j).value=r[k]);
+        row.getCell(13).value={formula:`D${R}+H${R}+J${R}+K${R}+L${R}`,result:r.total};}
+      for(let c=1;c<=13;c++){const x=row.getCell(c);x.font={name:F};x.border=box;x.alignment={horizontal:c===2?'left':'center',vertical:'middle'};}});
+    const TR=5+rows.length, tr=ws.getRow(TR);tr.getCell(2).value='សរុបរួម';
+    for(let c=3;c<=13;c++){const L=ws.getColumn(c).letter;tr.getCell(c).value={formula:`SUM(${L}5:${L}${TR-1})`};}
+    for(let c=1;c<=13;c++){const x=tr.getCell(c);x.font={name:F,bold:true};x.border=box;x.alignment={horizontal:c===2?'left':'center'};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF4E8'}};}
+    ws.getColumn(1).width=6;ws.getColumn(2).width=34;for(let c=3;c<=13;c++)ws.getColumn(c).width=13;ws.getColumn(10).width=22;
+    ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+    // history sheet
+    const hs=wb.addWorksheet('All submissions');
+    hs.addRow(['ថ្ងៃបញ្ជូន','ទីកន្លែង'].concat(COLS.slice(0,10).map(c=>c[1])).concat(['សរុប','ឯកសារ']));
+    hs.getRow(1).font={bold:true};
+    ALL.forEach(r=>hs.addRow([new Date(r.created_at).toLocaleString('en-GB')+'',r.school].concat(keys.map(k=>r[k]),[r.total,(r.files||[]).length])));
+    hs.columns.forEach((c,i)=>c.width=i===1?32:14);
+    save(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`BBB_data_${today()}.xlsx`);
+  }catch(e){alert('Excel error: '+e.message+'\nTry the CSV button instead.');}
+  btn.textContent='⬇️ Excel (.xlsx)';
+}
+/* ----- files ----- */
+function renderFiles(){
+  const g=LATEST.filter(r=>(r.files||[]).length);
+  const n=g.reduce((a,r)=>a+r.files.length,0);
+  $('tab-files').innerHTML=`<div class="tools"><button class="btn t sm" id="zipAll" ${n?'':'disabled'}>⬇️ ទាញយកទាំងអស់ (ZIP) · All ${n} files</button><button class="btn g" id="rfF">🔄 Refresh</button><span id="zipSt" class="note"></span></div>
+   <div class="prog" id="zprog"><i id="zbar"></i></div>
+   ${g.length?g.map(r=>`<div class="fgrp"><b>🏫 ${esc(r.school)} <span class="sz" style="font-weight:600;color:var(--muted)">· ${r.files.length} files</span></b>
+     ${r.files.map((f,i)=>`<div class="frow"><span class="ic">${icon(f.name)}</span><span class="nm" title="${esc(f.path)}">${esc(f.path)}</span><span class="sz">${fmt(f.size)}</span><button class="btn p sm" data-k="${esc(f.key)}" data-n="${esc(f.name)}">⬇️</button></div>`).join('')}</div>`).join('')
+     :'<p class="note">មិនទាន់មានឯកសារ · No files uploaded yet.</p>'}
+   <p class="note">ឯកសារចាស់ៗ (ការបញ្ជូនមុនៗ) នៅក្នុង Supabase > Storage > student-lists · Files from earlier submissions stay in Supabase Storage.</p>`;
+  $('rfF').onclick=()=>loadAdminData().then(renderFiles);
+  $('tab-files').querySelectorAll('button[data-k]').forEach(b=>b.onclick=async()=>{
+    const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(b.dataset.k,120,{download:b.dataset.n});
+    if(error)return alert(error.message);location.href=data.signedUrl;});
+  if(n)$('zipAll').onclick=zipAll;
+}
+async function zipAll(){
+  const st=$('zipSt'),bar=$('zbar');$('zprog').style.display='block';
+  try{
+    await loadLib('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','JSZip');
+    const zip=new JSZip(), list=[];
+    LATEST.forEach(r=>(r.files||[]).forEach(f=>list.push([r.school,f])));
+    let done=0;
+    for(const [school,f] of list){
+      st.textContent=`⏳ ${done+1}/${list.length}`;
+      const {data,error}=await sb.storage.from(BUCKET).download(f.key);
+      if(error)throw new Error(f.name+': '+error.message);
+      zip.file(school.replace(/[\\/:*?"<>|]/g,'_')+'/'+f.path.replace(/^\/+/,''),data);
+      bar.style.width=(++done/list.length*90)+'%';
+    }
+    const blob=await zip.generateAsync({type:'blob'},m=>bar.style.width=(90+m.percent/10)+'%');
+    save(blob,`BBB_student_lists_${today()}.zip`);st.textContent='✅ '+list.length+' files';
+  }catch(e){st.textContent='❌ '+e.message;}
+  setTimeout(()=>{$('zprog').style.display='none';bar.style.width=0;},800);
+}
+/* ----- settings ----- */
+function renderSettings(){
+  $('tab-set').innerHTML=`<div class="set">
+   <label class="sw"><input type="checkbox" id="sOpen" ${SETTINGS.form_open===false?'':'checked'}> <span>🟢 ទម្រង់បើកទទួលទិន្នន័យ · Form is OPEN (untick to close)</span></label>
+   <label>ចំណងជើង · Title</label><input type="text" id="sTitle" value="${esc(SETTINGS.title||document.querySelector('h1').textContent)}">
+   <label>សារពេលបិទទម្រង់ · Message shown when closed</label><input type="text" id="sClosed" value="${esc(SETTINGS.closed_message||'')}" placeholder="ទម្រង់នេះបានបិទហើយ។ អរគុណ!">
+   <label>បញ្ជីសាលា · School list (one per line)</label><textarea id="sSchools">${esc(SCHOOLS.join('\n'))}</textarea>
+   <div class="tools" style="margin-top:12px"><button class="btn k" id="sSave">💾 រក្សាទុក · Save</button><button class="btn g" id="sReset">↺ បញ្ជីដើម · Reset list</button><span id="sMsg" class="note"></span></div>
+   <p class="note">ប្រសិនបើកែឈ្មោះសាលា ទិន្នន័យចាស់នៅតែរក្សាឈ្មោះដើម · Renaming a school does not rename old submissions.</p></div>`;
+  $('sReset').onclick=()=>$('sSchools').value=DEFAULT_SCHOOLS.join('\n');
+  $('sSave').onclick=async()=>{
+    const schools=[...new Set($('sSchools').value.split('\n').map(x=>x.trim()).filter(Boolean))];
+    if(!schools.length)return $('sMsg').textContent='❌ School list is empty';
+    const row={id:1,form_open:$('sOpen').checked,title:$('sTitle').value.trim()||null,closed_message:$('sClosed').value.trim()||null,schools,updated_at:new Date().toISOString()};
+    $('sMsg').textContent='⏳ …';
+    const {error}=await sb.from('bbb_settings').upsert(row);
+    if(error)return $('sMsg').textContent='❌ '+error.message+' (did you run the new SQL?)';
+    Object.assign(SETTINGS,row);applySettings();$('sMsg').textContent='✅ រក្សាទុករួច · Saved';
+  };
+}
+
+/* =====================================================================
+   INSTALL AS APP (PWA)
+   ===================================================================== */
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').style.display='inline-block';});
+$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').style.display='none';};
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none';});
+(function(){
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  if(ios&&!standalone) $('iosHint').style.display='block';
+  const off=()=>$('offBanner').style.display=navigator.onLine?'none':'block';
+  addEventListener('online',off);addEventListener('offline',off);off();
+})();
+</script>
+</body>
+</html>
